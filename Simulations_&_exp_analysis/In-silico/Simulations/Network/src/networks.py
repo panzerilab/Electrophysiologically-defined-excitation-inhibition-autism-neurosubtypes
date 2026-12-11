@@ -10,7 +10,7 @@ import os, sys
 import time
 sys.path.append(os.path.dirname(__file__))
 import tools
-nest.Install('mymodule3')
+nest.Install('mymodule')
 # nest.Install('mymoduleSOM')
 
 

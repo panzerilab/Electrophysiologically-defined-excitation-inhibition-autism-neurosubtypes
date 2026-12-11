@@ -280,7 +280,7 @@ mynest::iaf_bw_2003::State_::set( const DictionaryDatum& d, const Parameters_& )
  * ---------------------------------------------------------------- */
 
 mynest::iaf_bw_2003::iaf_bw_2003()
-  : Archiving_Node()
+  : ArchivingNode()
   , P_()
   , S_( P_ )
   , B_( *this )
@@ -289,7 +289,7 @@ mynest::iaf_bw_2003::iaf_bw_2003()
 }
 
 mynest::iaf_bw_2003::iaf_bw_2003( const mynest::iaf_bw_2003& n )
-  : Archiving_Node( n )
+  : ArchivingNode( n )
   , P_( n.P_ )
   , S_( n.S_ )
   , B_( n.B_, *this )
@@ -327,7 +327,7 @@ mynest::iaf_bw_2003::init_state_( const Node& proto )
 void
 mynest::iaf_bw_2003::init_buffers_()
 {
-  Archiving_Node::clear_history();
+  ArchivingNode::clear_history();
 
   B_.spike_exc_.clear(); // includes resize
   B_.spike_inh_.clear(); // includes resize
@@ -490,7 +490,7 @@ mynest::iaf_bw_2003::update( Time const& origin,
       S_.r = V_.RefractoryCounts;
       S_.y[ State_::V_M ] = P_.V_reset;
 
-      // log spike with Archiving_Node
+      // log spike with ArchivingNode
       set_spiketime( Time::step( origin.get_steps() + lag + 1 ) );
 
       SpikeEvent se;

@@ -53,7 +53,7 @@ def compute_spectral_slope(signal, fs):
     return spectral_slope
 
 
-nest.Install('mymodule3')
+nest.Install('mymodule')
 
 
 NE = 1

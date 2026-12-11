@@ -82,7 +82,7 @@ SeeAlso: iaf_cond_beta
 */
 
 
-class iaf_bw_2003 : public nest::Archiving_Node
+class iaf_bw_2003 : public nest::ArchivingNode
 {
 public:
   /**
@@ -423,7 +423,7 @@ iaf_bw_2003::get_status( DictionaryDatum& d ) const
   S_.get( d );
 
   // get information managed by parent class
-  Archiving_Node::get_status( d );
+  ArchivingNode::get_status( d );
 
   ( *d )[ nest::names::recordables ] = recordablesMap_.get_list();
 }
@@ -440,7 +440,7 @@ iaf_bw_2003::set_status( const DictionaryDatum& d )
   // write them back to (P_, S_) before we are also sure that
   // the properties to be set in the parent class are internally
   // consistent.
-  Archiving_Node::set_status( d );
+  ArchivingNode::set_status( d );
 
   // if we get here, temporaries contain consistent set of properties
   P_ = ptmp;
